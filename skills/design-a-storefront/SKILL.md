@@ -55,6 +55,8 @@ A good design starts from the person and their buyers, not from a style. Gather 
 - **Real proof.** `list-reviews` for reviews that can appear on the page.
 - **Language.** Is the store English, Arabic or both? Bilingual stores need every check in both, and Arabic pages read right to left.
 
+**Inventory the real content before designing.** List what the store holds for each section of the rich recipes in `references/page-recipes.md`: the promise, the buyer and their problem, what changes after, what's inside, the creator's story, proof, objections, refund terms. The table there says which tool answers each. If fewer than five sections have real material, the content is thin: run the short creator interview from that file (five or six questions in one message) before you plan a single section. When content is thin, ask; don't build three sections and stop. Questions the person can't answer become gaps you name in the report, never text you make up.
+
 **Stop for real material.** Before building, ask for two or three real photos (the creator, their hands or workspace, the finished work) and check that product names, descriptions and images are real. If the store holds test data (placeholder names, "description here" text, unrelated sample images, a misspelt support email), name each item and fix it first: products with `sell-a-product`, store details with `update-store-settings`. Build without them only if the person says to go ahead, and tell them the page will read as a template until real photos and product content arrive.
 
 Then pick a direction in one or two sentences and say it back to the person before building. Example:
@@ -82,7 +84,7 @@ Font choice:
 
 ## Step 4: Plan the page, then assemble from presets
 
-1. Pick the matching recipe in `references/page-recipes.md` (home, course sales page, digital download, community, about, link-in-bio). Read it before planning.
+1. Pick the matching recipe in `references/page-recipes.md` (rich landing or home page, rich product page, course sales page, digital download, community, about, link-in-bio). Read it before planning. When the inventory found real material, use the rich recipes: a home or landing page of seven to nine sections and a product page that carries the description, curriculum, creator and reviews. A page of a hero, a product grid and a button is right only when the store truly has nothing more and the person declined the interview.
 2. Call `suggest-page-outline` with a specific `goal` and `page_type` (`home`, `page` or `product`). The outline type follows the goal's wording more than `page_type`: a home page goal that mentions a course can come back as a course sales outline. Name the page in the goal ("store home page that sends visitors to my courses", "sales page for my 6-week watercolour course"), check the outline's key (for example `storefront-home`), and call again if it doesn't match the page. Each section in its reply names a library design in `design`, and `nodes_json` lists them ready for `set-template-nodes`. Ignore `payload` and `payload_json`; they are the section format, for the dashboard. `nodes_json` still contains stats, testimonial and logo-row presets whatever the store has. Delete every entry the creator has no real material for before you pass it on.
 3. Find designs with `list-presets`. Search by `query` ("split hero", "curriculum", "faq") or by `category`: `banners`, `courses`, `products`, `creator`, `social_proof`, `text`, `trust`, `card`, `layout`, `community`, `advanced`. There is no `hero` category; search heroes with `query` or `banners`. `get-preset` shows a preset's elements.
 4. Assemble:
@@ -158,6 +160,7 @@ What good looks like on a creator store:
 Before you build each section, check it against `references/slop-patterns.md`. Read that file once per job, before Step 4. It lists what makes a page look machine-made (gradient blobs, three icon cards, eyebrow labels, fake stats, emoji icons and more) and what to do instead.
 
 Common mistakes:
+- Stopping at three sections when the store has a curriculum, a bio, reviews or a refund policy that could fill more.
 - Filling every slot a preset offers. A preset is a starting point; delete what the creator has no material for.
 - Rebuilding a page with `set-template-nodes` to change one section. Use `update-node`, `move-node` or `add-node`.
 - Styling a single button with a literal colour to "make it pop". Change the scheme or use `@color.primary`.

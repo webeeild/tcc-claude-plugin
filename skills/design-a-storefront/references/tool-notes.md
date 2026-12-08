@@ -62,6 +62,9 @@ On Arabic pages "start" is the right edge. Use start and end, never left and rig
 | `fn.curriculum` centres itself at a fixed width | Centre its heading too, or put the heading and the curriculum in one narrow column so their edges line up |
 | `fn.product-gallery` ignores `aspect` | Crop product images to one shape before uploading them |
 | `preview-design` with `node` fails: "The page could not be rendered" | Preview the whole page |
+| `preview-design` on the product template fails for one product but works for another | The product's URL handle is in Arabic letters and the screenshot can't load it. Preview with a product that has a Latin handle, or give the product one with `update-product` `slug` (ask first if it already has sales or shared links) |
+| Product-card and other images below the first screen show blank in a desktop screenshot | They load lazily. Set `priority: true` on the one you need to check, or check the mobile shot, before treating it as broken |
+| `update-node` refuses `unset: ["bp.mobile.place"]` ("not a field that can be cleared") | Set the mobile value you want with `bp: "mobile"` instead, or set the same value on desktop so the override no longer differs |
 | A screenshot misses an image | Set `priority: true` on it and preview again before treating it as broken |
 | `preview-design` with `locales: ["ar"]` shows English chrome | Check you aren't previewing a template the store doesn't show (Step 1 of the skill) |
 | On phones the header shows only the logo | That is the design: navigation moves to a bottom bar. Check the bar's links instead |

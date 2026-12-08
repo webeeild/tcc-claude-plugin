@@ -2,6 +2,9 @@
 
 Contents:
 - How to use a recipe
+- Content inventory and the creator interview
+- Rich landing or home page
+- Rich product page
 - Store home page
 - Course sales page
 - Digital download page
@@ -26,6 +29,70 @@ Where each page lives:
 - Community: `document: "community"` (keeps `fn.community-join`).
 
 Prices come from the product. Prefer the live price and buy elements; when copy names a price, read the cents from `get-product` and show the currency (7900 cents is USD 79.00). Never write a price the creator hasn't set, and never "per month", "payment plan" or "bundle": every sale is a one-time payment.
+
+## Content inventory and the creator interview
+
+A page with only a hero, a product grid and a button usually means nobody looked for more material. Before you plan sections, list what the store already holds, then ask the creator for what's missing.
+
+**1. Take the inventory.** One pass, and write the answers down:
+
+| Material | Where it comes from |
+|---|---|
+| The creator's promise and voice | `get-store-settings` (name, subtitle, search engine description), the product descriptions |
+| Who buys and what they struggle with | product descriptions, any "who it's for" text, the creator |
+| What's inside each product | `get-product`; for a course `get-course-outline` (sections, lessons, free previews) |
+| Product images and photos of the creator | `get-product` images, `list-store-images` |
+| The creator's story and credentials | an existing about page (`get-template` on `page/<slug>`), the creator. Store settings hold no bio |
+| Proof | `list-reviews` (visible ones only); student or sales counts only from `customer-stats`, `order-stats` or the creator |
+| Refund and guarantee terms | `list-store-policies`, then `get-store-policy` with `type: "refund"` and the page's `locale` (`ar` or `en`) |
+| Objections | product FAQ text, review comments, questions the creator gets in DMs |
+
+**2. Decide if it's thin.** It is thin when you can't fill at least five of the rich recipe's sections below with real words: no stated audience, no description beyond a line, an empty course outline, no creator story, no photos. Test data counts as nothing.
+
+**3. If thin, interview before you design.** Ask five or six questions in one message, in the creator's language, and say why: the answers become the page. Ask for facts and stories, not copy. Good questions:
+
+1. Who is this for? Describe one real buyer: what they do, what they've tried, what keeps going wrong.
+2. What does that person say when they come to you? Their words, as close as you remember them.
+3. What's different for them after your product? One concrete before and after.
+4. Why you? What happened in your life or work that taught you this, and since when?
+5. What do people ask before they buy? List the three questions you hear most.
+6. Do you have anything real to show: reviews, messages from students (with their permission), numbers you've counted, photos of you or your work?
+
+Turn the answers into copy with `write-like-a-person`, keeping their phrases where they're good. Show the person the draft lines for the hero and the "who it's for" section before you build, since those carry the page.
+
+**4. When an answer doesn't come**, don't invent it and don't drop to three sections. Build every section you do have material for, leave the gap out, and list it in your report as the next thing to send ("a photo of you would let me add the 'about the teacher' block"). Never fill a gap with a made-up quote, number, credential or guarantee.
+
+## Rich landing or home page
+
+**Job:** take a visitor who arrived from a post or a search to a purchase, on one page. Use it for the store home, a landing page (`page/<slug>`), or a home that sells one main product. Aim for seven to nine sections; cut any that would be filler.
+
+Order and source for each section:
+
+1. **Hero with the creator's promise.** The result the buyer wants, in their words, not the topic. A one-line subhead with what it is and who it's for. The main button to the flagship product (`product:<slug>` from `list-link-targets`), a quieter second link to all products. A real image beside the text. *Fill from:* store subtitle, the flagship product's description. *Ask if missing:* interview questions 1 and 3.
+2. **Who it's for, the problem in the buyer's words.** Three or four short lines a buyer would say about themselves ("I explode over small things and regret it an hour later"). Plain text or a short list, start-aligned, no icon cards. *Fill from:* product descriptions, review comments. *Ask:* questions 1 and 2.
+3. **What changes after.** Three to five outcomes, each a verb and a concrete situation, or a two-column before and after. *Fill from:* the product's outcomes. *Ask:* question 3.
+4. **What's inside.** For one course, `fn.curriculum` with its `product` prop set to the course (it works on any page, not only the product template), or `fn.curriculum-summary` for a shorter list. Don't type lesson titles: the live elements stay correct when lessons change. For several products, the live product list element. Never typed prices. *Fill from:* `get-course-outline`, `list-products`.
+5. **The creator and why them.** A photo beside three to five sentences: the moment that started it and one checkable fact (years, sessions, a qualification the creator named). *Fill from:* an existing about page. *Ask:* question 4 and a photo.
+6. **Proof, only real.** Reviews from `list-reviews` quoted exactly, with the reviewer's name as the store shows it. A student count only if `customer-stats` or the creator gives it. None: remove the section. Never keep a preset's sample quotes or stats.
+7. **FAQ from real objections.** Four to six questions: time needed, level, access and device, language, what happens after buying, refunds. Each answer starts with the fact. *Fill from:* product FAQ text, review comments. *Ask:* question 5.
+8. **Guarantee or refund, only if the policy says so.** One or two sentences that restate the refund policy (`get-store-policy` with `type: "refund"` and `locale`) in plain words, next to the closing button or as its own quiet band. If the policy offers no refund, say nothing about refunds on the page.
+9. **Closing call to action.** The promise again in one line, the same button wording as the hero, on the brand scheme. One risk reducer the store really offers (the refund terms, instant access, a free preview lesson).
+
+Shape: alternate schemes, vary padding, keep at least one section image-led and at least one section start-aligned and text-led. A page with nine centred sections on one background still reads as a template.
+
+## Rich product page
+
+**Job:** the purchase of this product. Built on `document: "product"` with bindings, so every product shares it. The words that differ per product (audience, outcomes, FAQ) live in the product description, not in fixed text on the template; write them there with `sell-a-product`, structured with clear `h2` headings, and show them with `{"$bind": "product.description"}`.
+
+1. **Hero with buy block.** `fn.product-gallery` on one side; on the other the bound title (`h1`) and `fn.buy-buttons`, which shows the live price. On phones: gallery, title, buy block.
+2. **Description.** `{"$bind": "product.description"}` in a readable column (about 65 characters). This carries who it's for, what changes after and the FAQ, so the description must hold them. If it's one line, fix the product first (interview questions 1, 3 and 5).
+3. **What's inside.** `fn.curriculum` for a course, under a short heading that doesn't repeat a heading in the description. For a download, `fn.product-files` lists the files.
+4. **The creator.** A reusable "about the teacher" block (save it with `save-preset` so the home and product pages share it): photo and three sentences. It is fixed text, so keep it about the creator, not the product.
+5. **Reviews.** `fn.reviews`, so each product shows its own. Put the condition `when: {"path": "product.reviews_count", "op": "gt", "value": 0}` on its section, so a product with no reviews shows no empty block. Leave `fn.rating` and `fn.course-stats` out until there are real reviews and sales to show.
+6. **Refund line, only if the policy says so,** near the closing button.
+7. **Closing call to action.** A second `fn.buy-buttons` or a button back to the top buy block, on the brand scheme.
+
+Leave out of the product template: anything naming one product (a fixed title, price or testimonial), stats rows, and "related products" when the store has fewer than three products.
 
 ## Store home page
 
