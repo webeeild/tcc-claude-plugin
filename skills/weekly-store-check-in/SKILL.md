@@ -1,6 +1,6 @@
 ---
 name: weekly-store-check-in
-description: Runs a weekly review of a creator's store on The Creators Company. It reads sales and order stats, best sellers, abandoned checkouts, reviews waiting for a reply, running discounts, store email automations and community reports, then writes a short report with the numbers explained and at most three next actions. Use when the user asks "how is my store doing", "weekly check-in", "store report", "what happened this week", "how were sales", "what should I do this week", "any reviews to answer", "who left checkout", or wants a regular health check of their TCC store.
+description: Runs a weekly review of a creator's store on The Creators Company. It reads sales and order stats, best sellers, abandoned checkouts, reviews waiting for a reply, running discounts, store email automations and community reports, then writes a short report with the numbers explained and at most three next actions. Use when the user asks "how is my store doing", "weekly check-in", "store report", "what happened this week", "how were sales", "what should I do this week", "any reviews to answer", "who left checkout", or wants a regular store health check. For the results of one launch, use plan-a-launch.
 ---
 
 # Weekly store check-in
@@ -11,11 +11,11 @@ All tools named here belong to The Creators Company connector. If they are not a
 
 ## What good looks like
 
-- Numbers come with their meaning. "Sales were USD 412.00, up from USD 290.00 the week before. Two of the nine orders came from the reminder email" is useful. "Sales: 41200" is not.
+- Numbers come with their meaning. "Sales were USD 412.00, up from USD 290.00 the week before. Two of the nine orders came back after a checkout reminder" is useful. "Sales: 41200" is not.
 - Small numbers are treated as small. Going from 2 orders to 4 is not "100% growth". Say "two more orders than last week".
 - The report fits on one phone screen, plus the action list.
 - Every action is specific, can be done this week, and says who does it: Claude (after a yes) or the person in the dashboard.
-- Nothing is invented. If a section has no data, it gets one line or is left out.
+- Nothing is invented: no numbers, results, testimonials, reviews, deadlines or scarcity the data does not show. If a section has no data, it gets one line or is left out.
 
 ## Common mistakes
 
@@ -51,7 +51,7 @@ Make these read-only calls. Run independent ones together.
 | Abandoned checkouts | `list-abandoned-checkouts` | `status: "not_recovered"`, `from` set to 7 days ago. The result carries counts and the value waiting to be recovered. |
 | Reviews | `list-reviews` | `reply: "awaiting"`, `sort: "created_at"`. Also note the store's average rating and count from the same result. |
 | Discounts | `list-discounts` | `status: "active"`. Then `list-discount-usages` with `discount` for any discount that matters to the story. |
-| Store automations | `list-store-automations` | No filter. `data` lists the ready-made automations (`abandoned_checkout_recovery`, `review_request`, `win_back`) with `enabled` and `stats_30d`; `custom` lists custom flows. `required_plan` names the plan the feature needs. |
+| Store automations | `list-store-automations` | No filter. `data` lists the ready-made automations (`abandoned_checkout_recovery`, `review_request`, `win_back`) with `enabled` and `stats_30d`; `custom` lists custom flows. If the result says the store's plan does not include automations, say so instead of recommending them. |
 | Communities | `list-communities` | `tab: "live"`. Returns pending join requests and open reports per community. |
 
 Read `references/reading-the-numbers.md` before writing the report. It covers how to compare periods, what counts as a real change, how to read each area, and when a number is too small to mean anything.
@@ -94,8 +94,8 @@ When to decide and when to ask:
 
 Write nothing until the person says yes to a specific action. Then:
 
-- **Recovery link.** `get-checkout-recovery-link` with `uuid`, and `discount_code` only if the person names one of the store's active codes. This call is a write and works only on unpaid checkouts. Hand the link to the person to send. Claude does not contact the buyer. Offer a two-line message they can paste, written with `write-like-a-person`.
-- **Review reply.** Draft the reply with `write-like-a-person`, show it, and post it with `reply-to-review` (`review_id`, `response`) only after the person approves the exact text. The reply is public and replaces any earlier one. `clear-review-reply` removes a reply.
+- **Recovery link.** `get-checkout-recovery-link` with `uuid`, and `discount_code` only if the person names one of the store's active codes. This call is a write and works only on unpaid checkouts. Hand the link to the person to send. Claude does not contact the buyer. Offer a two-line message they can paste, written with `write-like-a-person`, with no made-up deadline or "only a few left".
+- **Review reply.** Draft the reply with `write-like-a-person`, show it (no promises of refunds or fixes the person has not agreed to), and post it with `reply-to-review` (`review_id`, `response`) only after the person approves the exact text. The reply is public and replaces any earlier one. `clear-review-reply` removes a reply.
 - **Review visibility.** `set-review-visibility` with `review_ids` and `visible`. Suggest hiding only spam, abuse or reviews about a different product. A fair bad review stays visible and gets a reply. Hidden reviews leave the average; say so.
 - **Discounts.** `set-discounts-active` with `discounts` and `active: false` to end one. `update-discount` for dates or limits. Before raising any discount to 50% or more, state the exact change and wait for a yes. Creating a new discount happens in the dashboard; `generate-discount-code` can suggest a code for it.
 - **Prices.** Never change a price from this skill without the person's explicit yes to the exact new amount, stated in cents and in currency ("4900 cents, USD 49.00"). Usually hand off to `sell-a-product`.
@@ -129,7 +129,7 @@ Plain prose and short lists. Sentence case. No emoji, no bold labels on every li
 
 Sales were USD 412.00 from 9 orders, up from USD 290.00 and 6 orders. Average order was USD 45.78. Three were first-time buyers.
 
-Best seller: Watercolour basics, 5 sold (USD 245.00). The Notion planner had no sales this week after 4 the week before.
+Best seller: Watercolour basics, 5 sold (USD 245.00). The budget planner had no sales this week after 4 the week before.
 
 4 checkouts were left unpaid, USD 186.00 in total. Checkout reminders are off, so none of them got an email.
 
@@ -138,7 +138,7 @@ Best seller: Watercolour basics, 5 sold (USD 245.00). The Notion planner had no 
 The LAUNCH20 code is still active with no end date. It was used once this week.
 
 Next:
-1. Turn on checkout reminders in the dashboard (Automations). Last week that would have reached 4 buyers.
+1. Turn on checkout reminders in the dashboard (Automations). This week that would have reached all 4 buyers.
 2. Reply to the 2-star review. I can draft it now for you to approve.
 3. Give LAUNCH20 an end date or switch it off. I can do either once you say which.
 ```
@@ -155,3 +155,5 @@ When the week was quiet (no orders, nothing pending), say so in two lines and su
 - `run-my-community`: moderation, members, posts.
 - `design-a-storefront`: page and theme changes, which stay drafts until the person publishes in the dashboard.
 - `launch-my-store`: setup steps for a store that has not sold yet.
+- `plan-a-launch`: planning a launch, and the full review of one launch ("how did my launch go"). This skill only mentions a launch in the weekly numbers.
+- `get-found`: search and AI-answer visibility, when traffic is the problem.

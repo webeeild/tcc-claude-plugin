@@ -13,14 +13,14 @@ Contents:
 
 ## How to use a recipe
 
-1. Call `suggest-page-outline` with the recipe's goal, made specific to this creator, and the right `page_type` (`home`, `product` or `page`).
+1. Call `suggest-page-outline` with the recipe's goal, made specific to this creator, naming the page itself ("store home page that…", "sales page for…"), and the right `page_type` (`home`, `product` or `page`). Check that the outline's key matches the page, and delete stats, testimonial and logo entries from `nodes_json` that you have no real material for.
 2. Match each section below to a preset from the outline or from `list-presets`.
 3. Build with `set-template-nodes` (new page) or `add-node` (one section), then write the store's real content into every element with `update-node`. Copy rules live in the `write-like-a-person` skill.
 4. Skip any section the creator has no real material for. A recipe is an upper bound, not a checklist.
 
 Where each page lives:
-- Store home: `document: "home"`.
-- Product pages: `document: "product"`, or `"product/<alternate>"` for a special layout on some products. The product's own description is product HTML, changed through the `sell-a-product` skill, not through design tools. The page must keep `fn.buy-buttons`.
+- Store home: `document: "home"`, unless the store has set one of its own pages as the homepage. Then visitors never see `home`; design `page/<that slug>` instead (Step 1 of the skill says how to tell).
+- Product pages: `document: "product"`, or `"product/<alternate>"` for a special layout on some products. The product's own description is product HTML, changed through the `sell-a-product` skill, not through design tools; show it with `{"$bind": "product.description"}` and the title with `{"$bind": "product.title"}` (see `tool-notes.md`). The page must keep `fn.buy-buttons`, which already shows the price.
 - Products list: `document: "products"` (keeps its main `repeater`).
 - Other pages: `document: "page/<slug>"`. The page must already exist. If it doesn't, the person creates it in the dashboard first; then set its title, address and SEO with `update-page`.
 - Community: `document: "community"` (keeps `fn.community-join`).
@@ -31,7 +31,7 @@ Prices come from the product. Prefer the live price and buy elements; when copy 
 
 **Job:** send each visitor to the right product quickly.
 
-1. **Hero.** Who the store is for and what it sells, in the creator's voice ("Watercolour lessons for people who think they can't paint"). Primary button to the best seller, secondary button (quieter style) to all products. A real photo of the creator or their work, beside the text rather than behind it.
+1. **Hero.** Who the store is for and what it sells, in the creator's voice ("Watercolour lessons for people who think they can't paint"). Primary button to the best seller, secondary button (quieter style) to all products. A real photo of the creator or their work, beside the text rather than behind it, sized so the headline stays the first thing you read. On phones the text and button come first and the photo follows.
 2. **Products.** The live product list element, showing best sellers or the latest 4 to 8. Check `list-best-selling-products` to pick the order.
 3. **Why learn from me.** One image beside three to five sentences and one concrete credential ("I've taught 40 in-person workshops since 2019", if the person told you so).
 4. **Reviews.** Only reviews from `list-reviews`, quoted exactly.
@@ -105,13 +105,14 @@ Avoid: stock photos, a values grid, "passionate about".
 3. One free item, if there is one.
 4. Social links.
 
-Hide or slim the header and footer with `set-template-nodes` `layout: {header: "hidden", footer: "hidden"}` or with `update-template` and `layout: {header: false, footer: false}`. Big tap targets, no long copy, light images. Preview at `devices: ["mobile"]` first and desktop second. When you give the person the link to put in their bio, use `share-store-link`.
+Hide or slim the header and footer with `set-template-nodes` `layout: {header: "hidden", footer: "hidden"}` or with `update-template` and `layout: {header: false, footer: false}`. Big tap targets, no long copy, light images. Preview at `devices: ["mobile"]` first and desktop second. When you give the person the link to put in their bio, use `share-store-link` with `channel: "instagram_bio"`. This page's title and address are set with `update-page`, which changes the live store at once.
 
 ## Header and footer
 
-- **Header:** the logo (`fn.logo`, required), a short menu of three to five items built with `save-menu`, and at most one button. On phones the menu collapses; check it in `preview-design`.
+- **Header:** the logo (`fn.logo`, required), a short menu of three to five items, and at most one button. On phones the menu moves to a bottom bar and the header shows the logo; check the bar in `preview-design`.
+- **Menus are live.** `save-menu` changes the store's navigation at once, whatever theme is a draft. To change the menu for a draft theme, save a new handle and point the header's `fn.menu` and the footer's menu column at it with `update-node` `props: {"menu": "<handle>"}`. Ask before you edit a menu the live store uses. Remove leftovers such as test pages, app names or English items on an Arabic store.
 - **Footer:** `fn.legal-links` and `fn.copyright` (both required), social links from the store settings, and a support contact if the creator wants one. No sitemaps of every product, no newsletter form if there's already one on the page above.
-- When a page was converted from section format, the header and footer are converted in the same turn.
+- When a page was converted from section format, the header and footer are converted in the same turn. Converting can drop an announcement bar without warning; read the old header with `get-template` `detail: "full"` first and rebuild the bar if the person wants it.
 
 ## The closing call to action
 

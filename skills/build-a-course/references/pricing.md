@@ -32,7 +32,7 @@ Example: "I'd start at 7900 cents (USD 79.00). The course has 18 lessons and lea
 
 ## Launch discounts
 
-Discount codes are created in the dashboard, not through Claude. `generate-discount-code` can suggest a code. A launch discount should have a real end date. Any discount of 50% or more needs the creator's yes before Claude touches it. The full launch plan belongs to the `sell-a-product` skill.
+Discount codes are created in the dashboard, not through Claude. `generate-discount-code` can suggest a code. A launch discount should have a real end date. Any discount of 50% or more needs the creator's yes before Claude touches it. The full launch plan, offer and deadline belong to the `plan-a-launch` skill.
 
 ## Free courses
 

@@ -1,6 +1,6 @@
 ---
 name: launch-my-store
-description: Takes a creator from an empty or half-built store on The Creators Company to a store that is ready to sell, using The Creators Company connector. Covers what they sell and to whom, the setup guide, store name and branding, a starter theme and home page, the first product, store policies, the store address or a custom domain, and the steps only the creator can finish (publishing the theme, payouts and identity checks, payments). Use when the user says new store, set up my shop, get started, launch my store, open a store, I just signed up, what do I do first, or asks to get their store ready to sell.
+description: Takes a creator from an empty or half-built store on The Creators Company to one that is ready to sell. Covers what they sell and to whom, the setup guide, store name and branding, a starter theme and home page, the first product, policies, the store address or a custom domain, and what only the creator can finish (publishing the theme, identity check, payouts). Use when the user says new store, set up my shop, get started, open a store, I just signed up or what do I do first. For a launch campaign of one product, use plan-a-launch.
 ---
 
 # Launch my store
@@ -94,7 +94,7 @@ Call `update-store-settings` with only the fields you are setting:
 - `seo`: `metaTitle` (70 characters or fewer) and `metaDescription` (170 or fewer). Plain sentences with the main thing they teach or sell.
 - `socialLinks`: only the accounts they give you, as full `https://` addresses (`instagram`, `tiktok`, `youtube`, `x`, `facebook`).
 
-For the logo, favicon and share image, use `attach-media-from-url` with slot `store.logo`, `store.favicon` or `store.meta_image`, and a public URL that opens without sign-in and doesn't redirect. If they only have a file on their computer, ask them to upload it in the dashboard, or pass it as base64 if the app lets you read it.
+For the logo, favicon and share image, use `attach-media-from-url` with slot `store.logo`, `store.favicon` or `store.meta_image`, and a public URL that opens without sign-in and doesn't redirect. If they only have a file on their computer, ask them to upload it in the dashboard, or pass it as `base64` (up to 10 MB) if the app lets you read it.
 
 No logo yet? Don't design one. Their name set in the theme's heading font works until they have one.
 
@@ -106,12 +106,14 @@ Hand off to `design-a-storefront`. Give it what you learned in step 3: the audie
 
 For a store that has never been designed, the order inside that skill is: `list-starter-themes`, then `create-theme` with a starter, then the home page, header and footer with `set-template-nodes`. The new theme is unpublished. The live store stays as it was until the creator publishes.
 
-Pick the starter yourself from what they sell, then tell them which one and why:
+Pick the starter yourself from what they sell, then tell them which one and why. Read the keys from `list-starter-themes` rather than trusting this list:
 
 - A course seller: `academy`.
 - A coach or service seller: `coach`.
-- A shop of downloads or templates: `studio`.
-- Someone selling mostly from Instagram with a few links: `link-shop`.
+- A mixed store, or several downloads and templates: `studio`.
+- Someone selling mostly from an Instagram bio, with a few downloads or a community: `link-shop`.
+
+Some starters come with testimonial and logo rows. Remove them unless the creator gave you real quotes or logos.
 
 If the home page needs a product to show and none exists yet, build the first product (step 6) before the home page, then come back.
 
@@ -137,7 +139,7 @@ Hand off by type:
 
 Before handing off, settle the price with the creator. Ask what they had in mind. If they don't know, `sell-a-product` covers how to price; a first product usually sells better at a clear middle price than at the lowest one. Confirm the exact number in cents and in currency before any tool sets it.
 
-The product starts as a draft. Publishing it (`set-product-status` with `published`) is the creator's call. Ask: "Ready to publish it so buyers can see it?" Publish only on a yes.
+The product starts as a draft. Publishing it (`set-product-status` with the `product` id and `status: "published"`) is the creator's call. Ask: "Ready to publish it so buyers can see it?" Publish only on a yes.
 
 One product is enough for launch. If the creator lists five ideas, build the one they can finish this week and park the rest in a short list.
 
@@ -173,8 +175,8 @@ Setting which domain is the default, and connecting a subdomain, are done in the
 Before the final report:
 
 1. `get-setup-guide` again to confirm what's done.
-2. `review-design` on the new theme and fix the high findings (or ask `design-a-storefront` to).
-3. `preview-design` on mobile. Most buyers will come from a phone.
+2. `review-design` with `theme` set to the new theme's name, and fix the high findings (or ask `design-a-storefront` to).
+3. `preview-design` with the same `theme` and `devices: ["mobile"]`. Most buyers will come from a phone.
 4. Read the product page copy once more against `write-like-a-person`.
 
 ### Step 10. Hand over

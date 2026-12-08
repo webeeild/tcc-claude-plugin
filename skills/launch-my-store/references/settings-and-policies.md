@@ -15,13 +15,13 @@ One line. Who it's for and what they get. No adjectives doing the work.
 
 ## SEO title and description
 
-- `metaTitle`, 70 characters or fewer: the store name plus the main thing sold. "Lina Hart: watercolour courses for beginners".
+- `metaTitle`, 70 characters or fewer: the store name plus the main thing sold. "[Store name]: watercolour courses for beginners".
 - `metaDescription`, 170 characters or fewer: one or two plain sentences. "Short video lessons that take you from your first wash to a finished landscape. Watch on your phone, at your own pace."
 - No puffery, no keyword lists, no exclamation marks.
 
 ## Arabic store lines
 
-When the store is in Arabic, write the subtitle and SEO lines in Arabic first, not as a translation of the English. Keep brand and app names in Latin script with no possessive suffix: «حسابي على انستقرام», never «انستقرامي». Use Western digits.
+When the store is in Arabic, write the subtitle and SEO lines in Arabic first, not as a translation of the English. Never put a possessive suffix on a brand or app name: «حسابي على انستقرام», never «انستقرامي». Use Western digits.
 
 | Weak | Better |
 |---|---|

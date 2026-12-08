@@ -60,7 +60,7 @@ How to turn tool results into sentences a creator can act on.
 
 ## 7. Store automations
 
-The ready-made ones are `abandoned_checkout_recovery`, `review_request` and `win_back`. `list-store-automations` shows on or off, version, and 30-day results: buyers emailed, sales that came back and their value.
+The ready-made ones are `abandoned_checkout_recovery`, `review_request` and `win_back`. `list-store-automations` shows whether each is on, its version, and 30-day results: buyers emailed, sales that came back and their value.
 
 - Off and relevant: recommend switching it on, in the dashboard. Tie it to this week's numbers ("4 checkouts were left; reminders would have reached all 4").
 - On: report what came back ("2 sales, USD 98.00, from reminder emails in 30 days"). Credited sales are not all caused by the email; say "came back after the email", not "the email earned".
