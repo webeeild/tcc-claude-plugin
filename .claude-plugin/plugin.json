@@ -1,0 +1,26 @@
+{
+  "name": "the-creators-company",
+  "displayName": "The Creators Company",
+  "version": "0.1.0",
+  "description": "Run your creator store on The Creators Company from Claude. Build products and courses, write copy that sounds like you, design your storefront, launch, and check how the store is doing each week. Works with The Creators Company connector.",
+  "author": {
+    "name": "The Creators Company",
+    "url": "https://thecreators.company"
+  },
+  "homepage": "https://thecreators.company",
+  "repository": "https://github.com/Hussam3bd/tcc-claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "creator",
+    "store",
+    "storefront",
+    "courses",
+    "digital-products",
+    "community",
+    "copywriting",
+    "store-design"
+  ],
+  "documentationUrl": "https://thecreators.company/help/getting-started/connect-chatgpt-or-claude/",
+  "supportUrl": "https://thecreators.company/help/",
+  "privacyPolicyUrl": "https://thecreators.company/legal/privacy/"
+}

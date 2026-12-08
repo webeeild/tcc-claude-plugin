@@ -1,0 +1,19 @@
+# OS files (these block directory submission)
+.DS_Store
+Thumbs.db
+desktop.ini
+__MACOSX/
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*~
+
+# Local test builds of the plugin
+*.zip
+dist/
+
+# Local secrets, never commit
+.env
+.env.*
