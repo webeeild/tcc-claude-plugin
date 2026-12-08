@@ -1,0 +1,12 @@
+{
+  "name": "the-creators-company",
+  "owner": { "name": "The Creators Company", "email": "info@thecreators.company" },
+  "metadata": { "description": "The Creators Company plugin for Claude." },
+  "plugins": [
+    {
+      "name": "the-creators-company",
+      "source": "./",
+      "description": "Run your The Creators Company store from Claude: launch, design, write, sell and get found."
+    }
+  ]
+}

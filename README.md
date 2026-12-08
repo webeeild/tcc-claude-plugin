@@ -48,7 +48,13 @@ If Claude says the tools aren't available, the connector isn't connected yet. Go
 
 ### In Claude Code
 
-Install the plugin from the directory, or load a local copy for one session:
+Install it from this repository:
+
+```
+/plugin install the-creators-company --marketplace webeeild/tcc-claude-plugin
+```
+
+Or load a local copy for one session:
 
 ```
 claude --plugin-dir ./tcc-claude-plugin
