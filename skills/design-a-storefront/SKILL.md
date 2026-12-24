@@ -104,7 +104,7 @@ For a whole new store look, work in a separate theme so the live store stays unt
 
 Creating a theme depends on the plan. A store on a trial or a plan without the Homepage Builder gets "Your plan doesn't include Homepage Builder" from `create-theme`, for a starter and for a plain copy alike. Only creating is gated: the design tools still work on themes the store already has. Tell the person and offer two paths:
 - work in an existing unpublished theme from `get-store-design`. Ask first, and say that its current drafts will be overwritten (`get-theme-history` and `restore-theme-version` can bring them back);
-- upgrade the plan (`get-upgrade-prompt` with `placement: "billing"` gives the link).
+- upgrade the plan: `list-plans` shows which plans have it and what they cost, and the person upgrades in the dashboard under Settings → Billing.
 
 ## Step 5: Write real content into every element
 

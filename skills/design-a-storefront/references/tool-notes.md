@@ -51,7 +51,7 @@ On Arabic pages "start" is the right edge. Use start and end, never left and rig
 
 | What happens | What to do |
 |---|---|
-| `create-theme` refused with "Your plan doesn't include Homepage Builder" | Only creating a theme is gated. Offer an existing unpublished theme (ask first, its drafts get overwritten) or an upgrade via `get-upgrade-prompt` with `placement: "billing"` |
+| `create-theme` refused with "Your plan doesn't include Homepage Builder" | Only creating a theme is gated. Offer an existing unpublished theme (ask first, its drafts get overwritten) or an upgrade: compare plans with `list-plans`; the person upgrades in the dashboard under Settings → Billing |
 | `get-template` says "This theme has no such template yet. create-template makes one." | There is no `create-template` tool on the connector. Tell the person and work on templates that exist |
 | Some messages name tools you can't see, such as `publish-theme` | Ignore the name. Publishing happens in the dashboard |
 | `generate-color-schemes` with `preview_only` answers only "Nothing changed." | Run it for real; it is a draft and `undo-theme-change` reverts it |

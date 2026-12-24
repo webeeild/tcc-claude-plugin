@@ -58,10 +58,9 @@ Call `get-my-permissions` if the person is staff rather than the owner. A staff 
 
 ### Step 2. Read where they are
 
-Call these three together:
+Call these two together:
 
 - `get-setup-guide`: four steps with done flags (`add_your_first_product`, `customize_your_platform`, `publish_and_share_your_product`, `complete_your_kyc_verification`).
-- `get-onboarding-guide`: tasks from their sign-up answers. It can be empty if they dismissed it; that's fine.
 - `get-store-settings`: name, subtitle, support email, language, logo, SEO, social links.
 
 Also call `list-products` to see what already exists. A creator who says "new store" sometimes has three drafts from last week. Build on what's there. Never start a second version of a product that already exists as a draft.
